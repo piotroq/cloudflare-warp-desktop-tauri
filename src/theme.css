@@ -1,0 +1,289 @@
+/* src/theme.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* GNOME Adwaita Dark Color Palette */
+  --bg-window: #242424;
+  --bg-card: #303030;
+  --bg-header: #303030;
+  --bg-input: #1e1e1e;
+  
+  --border-subtle: #1e1e1e;
+  --border-focus: #3584e4;
+  --border-input: #444444;
+  
+  --text-main: #dedede;
+  --text-muted: #a8a8a8;
+  
+  --color-primary: #3584e4;
+  --color-primary-hover: #4a90d9;
+  --color-primary-active: #1c71d8;
+  
+  --color-success: #26a269;
+  --color-success-hover: #2ec27e;
+  --color-success-active: #1e7b50;
+  
+  --color-danger: #e01b24;
+  --color-danger-hover: #c01c28;
+  --color-danger-active: #a51d2d;
+  
+  --color-secondary: #3a3a3a;
+  --color-secondary-hover: #454545;
+  --color-secondary-active: #2d2d2d;
+
+  --border-radius-lg: 12px;
+  --border-radius-md: 8px;
+  
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-window);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+::selection {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+/* Layout */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background-color: var(--bg-header);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.header-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #fff;
+}
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.status-indicator.connected {
+  background-color: var(--color-success);
+  box-shadow: 0 0 10px var(--color-success);
+}
+
+.status-indicator.disconnected {
+  background-color: var(--color-danger);
+  box-shadow: 0 0 10px var(--color-danger);
+}
+
+.status-indicator.unknown {
+  background-color: #9a9996;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.status-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.main-content {
+  flex: 1;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto; /* Centering sections and columns */
+}
+
+/* Buttons */
+.btn-group {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.btn {
+  flex: 1;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  border-radius: var(--border-radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+  box-shadow: var(--shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-success {
+  background-color: var(--color-success);
+  border-color: var(--color-success-active);
+}
+.btn-success:hover:not(:disabled) { background-color: var(--color-success-hover); }
+.btn-success:active:not(:disabled) { background-color: var(--color-success-active); }
+
+.btn-secondary {
+  background-color: var(--color-secondary);
+  border-color: var(--border-subtle);
+}
+.btn-secondary:hover:not(:disabled) { background-color: var(--color-secondary-hover); }
+.btn-secondary:active:not(:disabled) { background-color: var(--color-secondary-active); }
+
+.btn-danger {
+  background-color: var(--color-danger);
+  border-color: var(--color-danger-active);
+}
+.btn-danger:hover:not(:disabled) { background-color: var(--color-danger-hover); }
+.btn-danger:active:not(:disabled) { background-color: var(--color-danger-active); }
+
+.btn-primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary-active);
+  flex: none; /* For input group */
+}
+.btn-primary:hover:not(:disabled) { background-color: var(--color-primary-hover); }
+.btn-primary:active:not(:disabled) { background-color: var(--color-primary-active); }
+
+/* Cards & Sections */
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.card-header {
+  padding: 16px 24px;
+  background-color: #2d2d2d;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.card-subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.card-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Terminal Log */
+.log-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #8a8a8a;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.log-view {
+  padding: 20px 24px;
+  background-color: var(--bg-input);
+  color: var(--text-muted);
+  font-size: 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  white-space: pre-wrap;
+  max-height: 250px;
+  overflow-y: auto;
+  border-bottom-left-radius: var(--border-radius-lg);
+  border-bottom-right-radius: var(--border-radius-lg);
+}
+
+.log-view-small {
+  padding: 16px;
+  background-color: var(--bg-input);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  white-space: pre-wrap;
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Inputs */
+.input-group {
+  display: flex;
+  gap: 12px;
+}
+
+.input-field {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 15px;
+  color: #fff;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-input);
+  border-radius: var(--border-radius-md);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.input-field::placeholder {
+  color: #5e5e5e;
+}
+
+.input-field:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 2px rgba(53, 132, 228, 0.3);
+}
